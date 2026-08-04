@@ -1,0 +1,45 @@
+{
+  "name": "@verginglabs/mcp",
+  "version": "0.2.0",
+  "description": "MCP server for Verging Labs: honest benchmark rankings of the tools AI agents depend on (Agentic Memory Index, Agentic Search Index), plus pre-payment checks of x402 endpoints.",
+  "type": "module",
+  "bin": {
+    "verginglabs-mcp": "bin/verginglabs-mcp.mjs"
+  },
+  "exports": "./server.mjs",
+  "files": [
+    "server.mjs",
+    "bin/",
+    "README.md",
+    "AGENTS.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "verging-labs",
+    "benchmarks",
+    "ai-agents",
+    "agent-memory",
+    "web-search",
+    "x402",
+    "agentic-memory-index",
+    "agentic-search-index"
+  ],
+  "homepage": "https://verginglabs.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/verginglabs/mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/verginglabs/mcp/issues"
+  },
+  "author": "Verging Labs <contact@verginglabs.com> (https://verginglabs.com)",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}
