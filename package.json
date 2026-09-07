@@ -1,7 +1,7 @@
 {
   "name": "@verginglabs/mcp",
-  "version": "0.2.0",
-  "description": "MCP server for Verging Labs: honest benchmark rankings of the tools AI agents depend on (Agentic Memory Index, Agentic Search Index), plus pre-payment checks of x402 endpoints.",
+  "version": "0.3.0",
+  "description": "Free published memory and search benchmark results for AI agents. Compare tested strengths and failures with Verging Labs.",
   "type": "module",
   "bin": {
     "verginglabs-mcp": "bin/verginglabs-mcp.mjs"
@@ -25,7 +25,6 @@
     "ai-agents",
     "agent-memory",
     "web-search",
-    "x402",
     "agentic-memory-index",
     "agentic-search-index"
   ],

@@ -1,26 +1,10 @@
 // GENERATED FILE - do not edit here.
 // Source of truth: src/verify-before-trade-mcp.mjs in the private repo.
 // Regenerate with: node scripts/build-mcp-package.mjs
-// Verging Labs stdio MCP server (decision #115). Four tools:
-//   - verify_x402_trade:    pre-trade telemetry facts via paid /v1/trade-check
-//   - check_x402_endpoint:  full graded verdict via paid /v1/check
-//   - fetch_search_index:   the Agentic Search Index rankings via the free
-//                           /index/search.json web surface (live since release
-//                           v0.1; a clear NOT_YET_LIVE payload is passed
-//                           through if the site ever answers 503)
-//   - fetch_memory_index:   the Agentic Memory Index rankings via the free
-//                           /index/memory.json web surface (same contract as
-//                           fetch_search_index, including the NOT_YET_LIVE
-//                           passthrough)
-//
-// Streamable HTTP transport is deliberately NOT here: this file is a
-// dependency-free line-delimited stdio loop, and bolting an HTTP session layer
-// onto it is not a trivial fit. Planned post-launch (also stated in /docs).
-//
-// MCP analytics: @posthog/mcp wraps the MCP SDK Server object, which this
-// server does not use (raw stdio JSON-RPC loop). Falling back to manual
-// posthog-node capture per tool call via captureMcpToolCall from analytics.mjs.
-// Metadata only; no payload contents ever captured.
+// Verging Labs MCP tools. The stdio package exposes two free index reads.
+// The hosted /mcp transport also supplies indexed-page search and reading.
+// Legacy paid-tool helpers remain for callers explicitly using that API;
+// neither public tool listing advertises them.
 import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 // Analytics stub: the published package takes no dependencies and sends
@@ -539,16 +523,23 @@ export function createFetchMemoryIndexTool(options = {}) {
 }
 
 export function createVerifyBeforeTradeMcpServer(options = {}) {
-  const tool = createVerifyX402TradeTool(options);
-  const checkTool = createCheckX402EndpointTool(options);
   const indexTool = createFetchSearchIndexTool(options);
   const memoryIndexTool = createFetchMemoryIndexTool(options);
-  const tools = new Map([
-    [TOOL_NAME, tool],
-    [CHECK_TOOL_NAME, checkTool],
-    [INDEX_TOOL_NAME, indexTool],
-    [MEMORY_INDEX_TOOL_NAME, memoryIndexTool],
-  ]);
+  const tools = new Map();
+  // The two paid x402 check tools front the trading-era API and are listed
+  // first, as they always were. The hosted server on the website passes
+  // paidTools:false and drops them (#636, the agent surfaces repointed to
+  // memory and the CI); the published stdio entrypoint also disables them.
+  let tool = null;
+  let checkTool = null;
+  if (options.paidTools !== false) {
+    tool = createVerifyX402TradeTool(options);
+    checkTool = createCheckX402EndpointTool(options);
+    tools.set(TOOL_NAME, tool);
+    tools.set(CHECK_TOOL_NAME, checkTool);
+  }
+  tools.set(INDEX_TOOL_NAME, indexTool);
+  tools.set(MEMORY_INDEX_TOOL_NAME, memoryIndexTool);
   // Host-provided tools (the web server adds its docs tools here). Each is
   // { descriptor, call }, the same shape as the built-ins.
   for (const extra of options.extraTools ?? []) {
@@ -569,8 +560,8 @@ export function createVerifyBeforeTradeMcpServer(options = {}) {
         serverInfo: {
           // Rebranded per decision #114 (the old x402-trust-oracle name never
           // reaches an MCP client again).
-          name: "agentic-resource-radar",
-          version: "0.2.0",
+          name: "verging-labs",
+          version: "0.3.0",
         },
         capabilities: {
           tools: {},

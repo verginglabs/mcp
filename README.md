@@ -1,8 +1,8 @@
 # Verging Labs MCP server
 
-Every AI tool claims to be the best. Verging Labs benchmarks them honestly.
+Compare independent test results to see where each memory system works well and where it fails.
 
-This MCP (Model Context Protocol) server gives AI agents direct access to the published [Verging Labs](https://verginglabs.com) benchmarks: the Agentic Memory Index (agent memory tools) and the Agentic Search Index (web search and retrieval tools), plus pre-payment checks of x402 endpoints. Zero dependencies, no telemetry, no account.
+This MCP (Model Context Protocol) server gives AI agents direct access to the published [Verging Labs](https://verginglabs.com) benchmarks: the Agentic Memory Index (agent memory tools) and the Agentic Search Index (web search and retrieval tools). Zero dependencies, no telemetry, no account.
 
 ## Tools
 
@@ -10,8 +10,6 @@ This MCP (Model Context Protocol) server gives AI agents direct access to the pu
 | --- | --- | --- |
 | `fetch_memory_index` | Agentic Memory Index rankings: index score with confidence intervals, per-kind pass rates, cost per 1k successful answers, time to ready, retention decay | Free |
 | `fetch_search_index` | Agentic Search Index rankings for web search and retrieval tools | Free |
-| `check_x402_endpoint` | Full graded verdict (allow, warn, block, unknown) for an x402 endpoint before an agent pays it | Paid, x402: unpaid calls return the payment requirements |
-| `verify_x402_trade` | Fast pre-trade telemetry facts for an x402 endpoint, no score | Paid, x402: same contract |
 
 ## Use it
 
@@ -36,7 +34,7 @@ Claude Desktop (`claude_desktop_config.json`):
 
 Any other MCP client: run `npx -y @verginglabs/mcp` as a stdio server.
 
-No install at all: the same four tools are served over Streamable HTTP at `https://verginglabs.com/mcp` (manifest at `https://verginglabs.com/.well-known/mcp.json`).
+No install at all: the two index tools, plus site search and page reading, are served over Streamable HTTP at `https://verginglabs.com/mcp` (manifest at `https://verginglabs.com/.well-known/mcp.json`).
 
 ## The data behind it
 
@@ -45,7 +43,11 @@ Rankings come from versioned index releases measured on simulated real work, nev
 - Methodology: https://verginglabs.com/methodology
 - Governance: https://verginglabs.com/governance
 - Changelog of index releases: https://verginglabs.com/changelog
-- API and agent onboarding: https://verginglabs.com/docs and https://verginglabs.com/llms.txt
+- API and agent onboarding: https://verginglabs.com/agent-access and https://verginglabs.com/llms.txt
+
+## Free Memory Check
+
+[Request a free assessment](https://verginglabs.com/agent-access) of the memory system you build or use. The team reviews requests; this does not activate an account. For supported maker products, the first test report is free. Users can receive an assessment from published results or request an evaluation of an unmeasured system.
 
 ## License
 
